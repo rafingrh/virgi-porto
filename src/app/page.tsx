@@ -1,15 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
 import Container from "@/components/layout/Container";
+import HeroShowcase from "@/components/hero/HeroShowcase";
 import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
 import { about } from "@/data/skills";
-import { projects } from "@/data/projects";
 import { contact } from "@/data/site";
 
 export default function Home() {
-  const featuredProject = projects[0];
-
   return (
     <main id="main-content">
       <section id="hero" className="section section-hero" aria-labelledby="hero-title">
@@ -29,18 +25,7 @@ export default function Home() {
                 <a className="hero-button hero-button-secondary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            {featuredProject && (
-              <Link className="hero-visual" href={`/projects/${featuredProject.id}`}>
-                <Image
-                  className="hero-visual-image"
-                  src={featuredProject.image.src}
-                  alt={featuredProject.image.alt}
-                  fill
-                  sizes="(max-width: 48rem) 100vw, 40vw"
-                />
-                <span className="hero-visual-caption"><small>Proyek pilihan</small>{featuredProject.title}</span>
-              </Link>
-            )}
+            <HeroShowcase />
           </Reveal>
         </Container>
       </section>
