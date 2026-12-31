@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Container from "@/components/layout/Container";
 import HeroShowcase from "@/components/hero/HeroShowcase";
 import Projects from "@/components/Projects";
@@ -16,14 +17,14 @@ export default function Home() {
               <h1 id="hero-title">Ruang yang indah, dirancang untuk kehidupan.</h1>
               <p className="hero-subtitle">Interior Designer &amp; Drafter</p>
               <p className="hero-description">
-                Memadukan estetika, fungsi, dan ketelitian teknis untuk menghadirkan
-                interior yang nyaman dan siap diwujudkan. Berpengalaman lebih dari
-                5 tahun dalam desain interior, drafting, dan perencanaan produksi.
+                Merancang interior yang menggabungkan estetika, kenyamanan, dan
+                ketelitian teknis—dari konsep hingga perencanaan produksi.
               </p>
               <div className="hero-actions">
-                <a className="hero-button hero-button-primary" href="#contact">Let&apos;s Discuss Your Project</a>
-                <a className="hero-button hero-button-secondary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a>
+                <a className="hero-button hero-button-primary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a>
+                <a className="hero-button hero-button-secondary" href="#contact">Diskusikan Proyek</a>
               </div>
+              <p className="hero-experience">5+ tahun pengalaman <span aria-hidden="true">·</span> Bintaro, Tangerang Selatan</p>
             </div>
             <HeroShowcase />
           </Reveal>
@@ -33,10 +34,28 @@ export default function Home() {
       <section id="about" className="section" aria-labelledby="about-title">
         <Container>
           <div className="about-layout">
-            <div>
+            <div className="about-intro">
               <p className="about-eyebrow">Tentang saya</p>
               <h2 id="about-title">About</h2>
-              <p className="about-profile">{about.profile}</p>
+              <div className="about-profile-row">
+                <figure className="about-portrait">
+                  <div className="about-portrait-frame">
+                    <Image
+                      src="/images/about/portrait.jpg"
+                      alt="Virgiawan Oktavian Firdaus, interior designer dan drafter di Veyof Studio"
+                      width={927}
+                      height={1154}
+                      sizes="(min-width: 64rem) 15rem, (min-width: 48rem) 15rem, 18rem"
+                      quality={88}
+                    />
+                  </div>
+                  <figcaption>
+                    <span className="about-portrait-name">Virgiawan Oktavian Firdaus</span>
+                    <span className="about-portrait-role">Interior Designer &amp; Drafter</span>
+                  </figcaption>
+                </figure>
+                <p className="about-profile">{about.profile}</p>
+              </div>
             </div>
             <div className="about-details">
               <div>

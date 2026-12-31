@@ -57,7 +57,7 @@ export default function HeroShowcase() {
 
         <div className="hero-scene-caption" aria-live="polite">
           <span className="hero-scene-caption-text">
-            <small>{isScene ? "Studi 3D · 6.6 × 5.0 m" : "Skala 1:50 · 6.6 × 5.0 m"}</small>
+            <small>{isScene ? "Studi konsep · 3D & denah" : "Studi denah · 6.6 × 5.0 m"}</small>
             <strong>{isScene ? "Warm Minimal Living" : "Ruang Tamu"}</strong>
           </span>
           {isScene ? (
@@ -65,7 +65,8 @@ export default function HeroShowcase() {
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M3 10h14M6 7l-3 3 3 3M14 7l3 3-3 3" />
               </svg>
-              <span>Seret untuk memutar</span>
+              <span className="hero-drag-pointer">Seret untuk memutar</span>
+              <span className="hero-drag-touch">Geser untuk memutar</span>
             </span>
           ) : (
             <span className="hero-scene-legend">
